@@ -1,6 +1,7 @@
 import tkinter as tk
 from math import hypot
 import time
+from pathlib import Path
 
 from ennemi import Ennemi
 from ennemi_rapide import EnnemiRapide
@@ -31,6 +32,17 @@ class Jeu:
             bg="#263b32", highlightthickness=0,
         )
         self.canvas.pack()
+        dossier_sprites = Path(__file__).resolve().parent.parent / "Sprit"
+        self.sprites = {
+            nom: tk.PhotoImage(master=fenetre, file=str(dossier_sprites / fichier))
+            for nom, fichier in {
+                "normal": "ennemi_normal.png",
+                "rapide": "ennemi_rapide.png",
+                "resistant": "ennemi_resistant.png",
+                "tour": "tour.png",
+                "base": "base.png",
+            }.items()
+        }
         self.canvas.bind("<Button-1>", self._clic)
         self.canvas.bind("<Motion>", self._deplacer_souris)
 
@@ -225,18 +237,20 @@ class Jeu:
         c.create_rectangle(0, 72, self.LARGEUR, self.HAUTEUR, fill="#527b4c", outline="")
         c.create_line(self.CHEMIN, fill="#c4ad78", width=52, capstyle=tk.ROUND, joinstyle=tk.ROUND)
         c.create_line(self.CHEMIN, fill="#d7c594", width=42, capstyle=tk.ROUND, joinstyle=tk.ROUND)
-        c.create_oval(855, 425, 895, 465, fill="#6ba6d9", outline="#e0f0ff", width=2)
+        c.create_image(875, 445, image=self.sprites["base"])
         c.create_text(875, 477, text="BASE", fill="white", font=("Segoe UI", 9, "bold"))
 
         for tour in self.tours:
-            c.create_oval(tour.x - 12, tour.y - 12, tour.x + 12, tour.y + 12,
-                          fill="#546b91", outline="#d9e3f5", width=2)
-            c.create_rectangle(tour.x - 4, tour.y - 19, tour.x + 4, tour.y,
-                               fill="#d9e3f5", outline="")
+            c.create_image(tour.x, tour.y, image=self.sprites["tour"])
         for ennemi in self.ennemis:
             r = ennemi.rayon
-            c.create_oval(ennemi.x - r, ennemi.y - r, ennemi.x + r, ennemi.y + r,
-                          fill=ennemi.couleur, outline="#202020", width=1)
+            if isinstance(ennemi, EnnemiRapide):
+                sprite = self.sprites["rapide"]
+            elif isinstance(ennemi, EnnemiResistant):
+                sprite = self.sprites["resistant"]
+            else:
+                sprite = self.sprites["normal"]
+            c.create_image(ennemi.x, ennemi.y, image=sprite)
             c.create_rectangle(ennemi.x - 17, ennemi.y - r - 9,
                                ennemi.x + 17, ennemi.y - r - 5, fill="#542d2d", outline="")
             largeur_vie = max(0, 34 * ennemi.vie / ennemi.vie_max)

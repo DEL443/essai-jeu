@@ -12,6 +12,9 @@ Depuis le dossier `Script`, exécutez :
 python main.py
 ```
 
+Les sprites PNG sont dans `Sprit`. Pour les régénérer, lancez `python
+generer_sprites.py` depuis le dossier `Script`.
+
 ## Commandes
 
 - **JOUER** : commencer une partie ; les ennemis apparaissent automatiquement.

@@ -2,6 +2,7 @@ class Ennemi:
     """Ennemi de base qui suit le chemin du niveau."""
 
     nom = "Normal"
+    sprite = "normal"
     couleur = "#e85d5d"
     vie_max = 50
     vitesse = 70

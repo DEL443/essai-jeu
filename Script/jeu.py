@@ -6,6 +6,7 @@ from pathlib import Path
 from ennemi import Ennemi
 from ennemi_rapide import EnnemiRapide
 from ennemi_resistant import EnnemiResistant
+from generer_sprites import generer_sprites
 from niveau import Niveau
 from tour import Tour
 
@@ -33,15 +34,18 @@ class Jeu:
         )
         self.canvas.pack()
         dossier_sprites = Path(__file__).resolve().parent.parent / "Sprit"
+        fichiers_sprites = {
+            "normal": "ennemi_normal.png",
+            "rapide": "ennemi_rapide.png",
+            "resistant": "ennemi_resistant.png",
+            "tour": "tour.png",
+            "base": "base.png",
+        }
+        if any(not (dossier_sprites / fichier).is_file() for fichier in fichiers_sprites.values()):
+            generer_sprites(dossier_sprites)
         self.sprites = {
             nom: tk.PhotoImage(master=fenetre, file=str(dossier_sprites / fichier))
-            for nom, fichier in {
-                "normal": "ennemi_normal.png",
-                "rapide": "ennemi_rapide.png",
-                "resistant": "ennemi_resistant.png",
-                "tour": "tour.png",
-                "base": "base.png",
-            }.items()
+            for nom, fichier in fichiers_sprites.items()
         }
         self.canvas.bind("<Button-1>", self._clic)
         self.canvas.bind("<Motion>", self._deplacer_souris)
@@ -241,16 +245,10 @@ class Jeu:
         c.create_text(875, 477, text="BASE", fill="white", font=("Segoe UI", 9, "bold"))
 
         for tour in self.tours:
-            c.create_image(tour.x, tour.y, image=self.sprites["tour"])
+            c.create_image(tour.x, tour.y, image=self.sprites[tour.sprite])
         for ennemi in self.ennemis:
             r = ennemi.rayon
-            if isinstance(ennemi, EnnemiRapide):
-                sprite = self.sprites["rapide"]
-            elif isinstance(ennemi, EnnemiResistant):
-                sprite = self.sprites["resistant"]
-            else:
-                sprite = self.sprites["normal"]
-            c.create_image(ennemi.x, ennemi.y, image=sprite)
+            c.create_image(ennemi.x, ennemi.y, image=self.sprites[ennemi.sprite])
             c.create_rectangle(ennemi.x - 17, ennemi.y - r - 9,
                                ennemi.x + 17, ennemi.y - r - 5, fill="#542d2d", outline="")
             largeur_vie = max(0, 34 * ennemi.vie / ennemi.vie_max)

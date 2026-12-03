@@ -3,6 +3,7 @@ from math import hypot
 
 class Tour:
     PRIX = 60
+    sprite = "tour"
 
     def __init__(self, x, y):
         self.x = x

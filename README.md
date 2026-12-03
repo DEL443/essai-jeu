@@ -12,8 +12,9 @@ Depuis le dossier `Script`, exécutez :
 python main.py
 ```
 
-Les sprites PNG sont dans `Sprit`. Pour les régénérer, lancez `python
-generer_sprites.py` depuis le dossier `Script`.
+Les sprites PNG sont dans `Sprit` et sont recréés automatiquement s'il en
+manque. Pour les régénérer, lancez `python generer_sprites.py` depuis le
+dossier `Script`.
 
 ## Commandes
 

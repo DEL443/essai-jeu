@@ -188,8 +188,11 @@ def base():
     return s
 
 
-def main():
-    dossier = Path(__file__).resolve().parent.parent / "Sprit"
+def generer_sprites(dossier=None):
+    if dossier is None:
+        dossier = Path(__file__).resolve().parent.parent / "Sprit"
+    else:
+        dossier = Path(dossier)
     dossier.mkdir(parents=True, exist_ok=True)
     sprites = {
         "ennemi_normal.png": ennemi_normal(),
@@ -201,6 +204,10 @@ def main():
     for nom, image in sprites.items():
         image.enregistrer(dossier / nom)
     print("{} sprites générés dans {}".format(len(sprites), dossier))
+
+
+def main():
+    generer_sprites()
 
 
 if __name__ == "__main__":
